@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>All Recipes – FridgeToFork</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">🍝 FridgeToFork</div>
+      <ul class="nav-list">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('all_recipes') }}">All Recipes</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="results-container">
+    <div class="page-header">
+      <h1>All Database Recipes</h1>
+      <p>These are the recipes stored in our SQL dataset.</p>
+    </div>
+
+    {% if recipes %}
+      {% for recipe in recipes %}
+        <div class="recipe-card">
+          <h2>{{ recipe.title }}</h2>
+
+          <span class="badge local">🏠 Our Recipe</span>
+
+          {% if recipe.ingredients %}
+            <ul class="ingredient-list">
+              {% for ing in recipe.ingredients %}
+                <li>{{ ing }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+
+          {% if recipe.instructions %}
+            <p class="instructions">{{ recipe.instructions }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No recipes found in the database.</p>
+    {% endif %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>About – FridgeToFork</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">🍝 FridgeToFork</div>
+        <ul class="nav-list">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('home') }}">Recipes</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('all_recipes') }}">All Recipes</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="container">
+    <h1>About FridgeToFork</h1>
+    <p class="tagline">
+        Helping you discover new recipes using the ingredients you already have.
+    </p>
+
+    <section>
+        <h2>Our Purpose ♻️</h2>
+        <p>
+            Food waste is a growing problem that affects households, the environment,
+            and household budgets. FridgeToFork was created to reduce food waste by
+            helping users turn leftover ingredients into real meals.
+        </p>
+    </section>
+
+    <section>
+        <h2>How It Works ⚙️</h2>
+        <p>
+            Users enter ingredients they already have at home. The system searches
+            a local recipe database and a live external recipe API, then displays
+            relevant meal ideas in a clear, card-based layout.
+        </p>
+    </section>
+
+    <section>
+        <h2>Who It’s For 👨‍👩‍👧‍👦</h2>
+        <p>
+            FridgeToFork is designed for students, families, and busy individuals who
+            want to save time, reduce food waste, and make cooking decisions easier.
+        </p>
+    </section>
+
+    <section>
+        <h2>Future Plans 🚀</h2>
+        <p>
+            Future improvements may include image-based ingredient detection,
+            personalised user accounts, saved favourite recipes, and dietary filters.
+        </p>
+    </section>
+</main>
+
+<footer style="text-align:center; padding:2rem; font-size:0.9rem; color:var(--muted);">
+    © 2025 FridgeToFork
+</footer>
+
+</body>
+</html>

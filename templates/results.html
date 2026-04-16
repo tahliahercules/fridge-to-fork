@@ -1,0 +1,89 @@
+<!---
+    results.html
+    This template displays the search results page with the found recipes.
+    It shows the list of recipes that match the user's ingredients and selected cuisine.
+---->
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FridgeToFork – Results</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">🍝 FridgeToFork</div>
+        <ul class="nav-list">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('home') }}">New Search</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('all_recipes') }}">All Recipes</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="results-container">
+    <h1>Recipe Suggestions</h1>
+
+    {% if ingredients %}
+        <p>
+            <strong>Your ingredients:</strong>
+            {% for ing in ingredients %}
+                {{ ing.name }}{% if not loop.last %}, {% endif %}
+            {% endfor %}
+        </p>
+    {% endif %}
+
+    {% if cuisine %}
+        <p><strong>Cuisine filter:</strong> {{ cuisine }}</p>
+    {% else %}
+        <p><strong>Cuisine filter:</strong> Any</p>
+    {% endif %}
+
+    {% if recipes %}
+        {% for recipe in recipes %}
+            <div class="recipe-card">
+
+                <h2>{{ recipe.title }}</h2>
+
+                {% if recipe.source == "API" %}
+                    <span class="badge api">🌍 Web Recipe</span>
+                {% else %}
+                    <span class="badge local">🏠 Our Recipe</span>
+                {% endif %}
+
+                {% if recipe.ingredients %}
+                    <ul class="ingredient-list">
+                        {% for ing in recipe.ingredients %}
+                            <li>{{ ing }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                {% if recipe.instructions %}
+                    <p class="instructions">
+                        {{ recipe.instructions }}
+                    </p>
+                {% endif %}
+
+                {% if recipe.url %}
+                    <a href="{{ recipe.url }}" target="_blank" class="recipe-link">
+                        View full recipe 🔗
+                    </a>
+                {% endif %}
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No recipes found.</p>
+    {% endif %}
+</main>
+
+</body>
+</html>

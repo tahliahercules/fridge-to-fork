@@ -1,0 +1,76 @@
+<!---
+    home.html
+    This is the home page template that contains the ingredient input form. 
+    Users can enter ingredients they have in their fridge and submit the form to search for recipes.
+    It sends a POST request to the /search route when the form is submitted.
+---->
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FridgeToFork – Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">🍝 FridgeToFork</div>
+        <ul class="nav-list">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('all_recipes') }}">All Recipes</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Main content -->
+<main class="form-container">
+    <header class="header">
+        <h1>FridgeToFork</h1>
+        <p class="tagline">
+            Discover recipes using the ingredients you already have at home.
+        </p>
+    </header>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('search') }}">
+        <div class="field">
+            <label for="ingredients">Ingredients</label>
+            <input
+                type="text"
+                id="ingredients"
+                name="ingredients"
+                class="input"
+                placeholder="e.g. eggs, milk, tomatoes"
+                required
+            />
+        </div>
+
+        <div class="field">
+            <label for="cuisine">Cuisine (optional)</label>
+            <select id="cuisine" name="cuisine" class="select">
+                <option value="ANY" selected>Any cuisine</option>
+                <option value="Italian">Italian</option>
+                <option value="Asian">Asian</option>
+                <option value="Middle Eastern">Middle Eastern</option>
+                <option value="Mediterranean">Mediterranean</option>
+                <option value="French">French</option>
+                <option value="General">General</option>
+            </select>
+        </div>
+
+        <button type="submit" class="button">Find recipes</button>
+    </form>
+</main>
+
+</body>
+</html>
