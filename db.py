@@ -1,6 +1,6 @@
 #--------------------------------------------------------------------------------------------------------------
 # db.py
-# This file interacts to the MYSQL database to get recipes based on ingredients
+# This file interacts with the MySQL database to get recipes based on ingredients.
 # It:
 #  - connects to the Recipe_generator database
 #  - runs a query to find recipes that match the input ingredients by the user
@@ -11,45 +11,23 @@ import mysql.connector
 from typing import Iterable, List
 
 from models import Recipe, Ingredient
+from config import DB_CONFIG   # <-- Use environment variables safely
 
 #--------------------------------------------------------------------------------------------------------------
-#SQL DATABASE CONNECTION
-# This function creates and returns a connection to the MySQL database used by this project
-# The purpose of this function is to encapsulate the connection logic in one place,
-# so that other functions can easily get a database connection.
-# How it works:
-#  - myql.connector.connect() connects to the local MySQL server
-#  - host="localhost" means it's connecting to the local machine
-#  - user and password should match your MySQL Workbench credentials
-#  - database="Recipe_generator" specifies which database to use
+# SQL DATABASE CONNECTION
+# This function creates and returns a connection to the MySQL database used by this project.
+# It now uses DB_CONFIG from config.py, which pulls credentials from environment variables.
+# This prevents exposing passwords in public repositories.
 #--------------------------------------------------------------------------------------------------------------
 
 def get_connection():
     """
-    Create a connection to the MySQL database.
-
-    Uses the same username/password as your MySQL Workbench
-    'Local instance 3306' connection.
+    Create a connection to the MySQL database using environment variables.
     """
-    return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="password",  # <-- Change this to your MySQL root password
-        database="Recipe_generator"
-    )
+    return mysql.connector.connect(**DB_CONFIG)
 
 #--------------------------------------------------------------------------------------------------------------
-# find recipes_by_ingredients ()
-# What it does:
-# - Given a list of ingredient names from the user (e.g., ["tomato", "cheese"]),
-#  - With optional cuisine filter (e.g., "Italian"),
-# - SQL query finds recipes that use at least one of those ingredients,
-# - Returns a list of Recipe objects representing the matching recipes.
-# - Key points to note about the implementation used:
-#  - lower() is used to make ingredient and cuisine matching case-insensitive
-#  - EXISTS subquery checks if the recipe contains any of the requested ingredients
-#  - GROUP_CONCAT is used to get all ingredients for each recipe in a single query
-#  - Used %s placeholders to safely insert user input into SQL query
+# find_recipes_by_ingredients()
 #--------------------------------------------------------------------------------------------------------------
 
 def find_recipes_by_ingredients(
@@ -61,7 +39,6 @@ def find_recipes_by_ingredients(
     if not cleaned:
         return []
 
-    # e.g. if 3 ingredients -> "%s, %s, %s"
     ingredient_placeholders = ", ".join(["%s"] * len(cleaned))
 
     query = f"""
@@ -93,7 +70,6 @@ def find_recipes_by_ingredients(
 
     params: list = list(cleaned)
 
-    # Optional cuisine filter on the outer query
     if cuisine:
         query += " AND LOWER(r.Cuisine) = %s"
         params.append(cuisine.strip().lower())
@@ -119,13 +95,17 @@ def find_recipes_by_ingredients(
                 ingredients=ingredient_objs,
                 instructions=row["Instructions"],
                 url=None,
-                source="LOCAL",   # 👈 Local DB source
+                source="LOCAL",
             )
             recipes.append(recipe)
     finally:
         conn.close()
 
     return recipes
+
+#--------------------------------------------------------------------------------------------------------------
+# get_all_recipes()
+#--------------------------------------------------------------------------------------------------------------
 
 def get_all_recipes(limit: int | None = None) -> List[Recipe]:
     """
@@ -174,7 +154,7 @@ def get_all_recipes(limit: int | None = None) -> List[Recipe]:
                 instructions=row.get("Instructions") or "",
                 url=None,
             )
-            # If you’re using source in your model/to_dict, set it:
+
             try:
                 recipe.source = "SQL"
             except Exception:
